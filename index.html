@@ -3,439 +3,446 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Grill Inn - Order Online</title>
-    <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <title>Grill Inn Premium</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
-        /* --- APP THEME VARIABLES --- */
+        /* --- 🎨 THEME CONFIGURATION --- */
         :root {
-            --bg-color: #121212;
-            --surface-color: #1e1e1e;
-            --text-primary: #ffffff;
-            --text-secondary: #aaaaaa;
-            --brand-red: #E31E24;
-            --brand-yellow: #FFC72C;
-            --veg-green: #2ecc71;
-            --nonveg-red: #d32f2f;
-            --btn-bg: #ffffff; /* White buttons like Swiggy */
-            --btn-text: #E31E24;
+            --primary: #E23744; /* Zomato Red */
+            --secondary: #24963F; /* Veg Green */
+            --accent: #FFA500; /* Star Rating */
+            --bg-dark: #0d0d0d;
+            --surface: #1a1a1a;
+            --surface-light: #2c2c2c;
+            --text-main: #ffffff;
+            --text-muted: #a0a0a0;
+            --border: #333;
+            --shadow: 0 8px 24px rgba(0,0,0,0.5);
+            --radius: 16px;
+            --font: 'Plus Jakarta Sans', sans-serif;
         }
 
-        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-
-        body {
-            font-family: 'Mulish', sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-primary);
-            margin: 0;
-            padding-bottom: 100px; /* Space for cart */
-        }
-
-        /* --- HEADER --- */
-        header {
-            padding: 20px;
-            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.9)), url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1000');
-            background-size: cover;
-            background-position: center;
-            height: 180px;
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-end;
-        }
-
-        header h1 { margin: 0; font-size: 28px; font-weight: 800; }
-        header p { margin: 5px 0 0; color: var(--text-secondary); font-size: 14px; }
-        .rating-badge { background: #267E3E; color: white; padding: 2px 6px; border-radius: 4px; font-size: 12px; font-weight: bold; display: inline-flex; align-items: center; gap: 4px; }
-
-        /* --- STICKY CATEGORY BAR --- */
-        .sticky-nav {
-            position: sticky; top: 0; z-index: 100;
-            background: var(--bg-color);
-            padding: 10px 0;
-            border-bottom: 1px solid #333;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-        }
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; outline: none; }
         
-        .cat-scroll {
-            display: flex; gap: 15px; overflow-x: auto; padding: 0 15px;
+        body {
+            margin: 0;
+            font-family: var(--font);
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            padding-bottom: 120px;
+            overflow-x: hidden;
+        }
+
+        /* --- 🌀 LOADER ANIMATION --- */
+        #splash-screen {
+            position: fixed; inset: 0; z-index: 9999;
+            background: var(--bg-dark);
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            transition: opacity 0.5s ease;
+        }
+        .loader-pulse {
+            width: 60px; height: 60px;
+            border-radius: 50%;
+            background: var(--primary);
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse { 0% { transform: scale(0.8); opacity: 0.5; } 100% { transform: scale(1.5); opacity: 0; } }
+
+        /* --- 📍 HEADER & SEARCH --- */
+        .app-header {
+            padding: 15px 20px;
+            display: flex; justify-content: space-between; align-items: center;
+            background: linear-gradient(180deg, rgba(13,13,13,1) 0%, rgba(13,13,13,0) 100%);
+        }
+        .location-box h4 { margin: 0; font-size: 18px; display: flex; align-items: center; gap: 8px; color: var(--primary); }
+        .location-box p { margin: 2px 0 0; font-size: 12px; color: var(--text-muted); }
+        .user-avatar { width: 40px; height: 40px; border-radius: 50%; background: #333; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+
+        /* Search Bar Sticky */
+        .search-container {
+            position: sticky; top: 0; z-index: 100;
+            background: var(--bg-dark);
+            padding: 10px 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .search-box {
+            background: var(--surface);
+            border-radius: 12px;
+            padding: 12px 15px;
+            display: flex; align-items: center; gap: 10px;
+            border: 1px solid var(--border);
+        }
+        .search-box input {
+            background: transparent; border: none; color: white; width: 100%; font-family: var(--font); font-size: 14px;
+        }
+
+        /* --- 🎟️ OFFERS CAROUSEL --- */
+        .offers-scroll {
+            display: flex; gap: 15px; overflow-x: auto; padding: 20px;
             scrollbar-width: none;
         }
-        .cat-scroll::-webkit-scrollbar { display: none; }
-
-        .cat-pill {
-            background: var(--surface-color);
-            color: var(--text-secondary);
-            border: 1px solid #333;
-            padding: 8px 16px;
-            border-radius: 50px;
-            font-size: 14px;
-            font-weight: 600;
-            white-space: nowrap;
-            transition: 0.3s;
+        .offer-card {
+            min-width: 260px; height: 140px;
+            border-radius: var(--radius);
+            position: relative; overflow: hidden;
+            display: flex; align-items: center; padding: 20px;
+            background: linear-gradient(135deg, #FF512F 0%, #DD2476 100%);
+            box-shadow: 0 4px 15px rgba(226, 55, 68, 0.3);
         }
-        .cat-pill.active {
-            background: var(--text-primary);
-            color: black;
-            border-color: white;
-        }
-
-        /* --- MENU LIST (Zomato Style) --- */
-        .menu-section { padding: 20px 15px; border-bottom: 8px solid #000; }
-        .section-title { font-size: 20px; font-weight: 800; margin-bottom: 20px; color: var(--brand-yellow); }
-
-        .item-card {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 25px;
-            position: relative;
-        }
-
-        /* Left Side: Text */
-        .item-info { flex: 1; padding-right: 15px; }
+        .offer-card.blue { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); box-shadow: 0 4px 15px rgba(79, 172, 254, 0.3); }
         
-        .icon-type { width: 16px; height: 16px; border: 1px solid; display: flex; align-items: center; justify-content: center; border-radius: 2px; margin-bottom: 5px; }
-        .veg { border-color: var(--veg-green); } .veg div { width: 8px; height: 8px; background: var(--veg-green); border-radius: 50%; }
-        .non-veg { border-color: var(--nonveg-red); } .non-veg div { width: 0; height: 0; border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 8px solid var(--nonveg-red); }
+        .offer-text h3 { margin: 0; font-size: 22px; font-weight: 800; }
+        .offer-text p { margin: 5px 0 0; font-size: 12px; opacity: 0.9; }
 
-        .item-name { font-size: 17px; font-weight: 700; margin: 0 0 5px; }
-        .item-price { font-size: 15px; color: var(--text-primary); margin-bottom: 5px; }
-        .item-desc { font-size: 12px; color: var(--text-secondary); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        /* --- 🍃 FILTERS --- */
+        .filters-bar {
+            padding: 0 20px 15px;
+            display: flex; gap: 10px; align-items: center;
+        }
+        .filter-chip {
+            padding: 8px 16px; border-radius: 50px;
+            font-size: 12px; font-weight: 600;
+            background: var(--surface); border: 1px solid var(--border);
+            color: var(--text-muted); cursor: pointer; transition: 0.3s;
+        }
+        .filter-chip.active { background: var(--text-main); color: black; border-color: white; }
+        
+        /* Toggle Switch for Veg */
+        .veg-toggle {
+            margin-left: auto; display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700;
+        }
+        .switch {
+            position: relative; display: inline-block; width: 40px; height: 22px;
+        }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider {
+            position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0;
+            background-color: var(--surface); transition: .4s; border-radius: 34px; border: 1px solid var(--border);
+        }
+        .slider:before {
+            position: absolute; content: ""; height: 16px; width: 16px; left: 2px; bottom: 2px;
+            background-color: white; transition: .4s; border-radius: 50%;
+        }
+        input:checked + .slider { background-color: var(--secondary); }
+        input:checked + .slider:before { transform: translateX(18px); }
 
-        /* Right Side: Image & Button */
-        .item-media {
-            width: 130px;
+        /* --- 🍔 MENU ITEMS (Swiggy Style) --- */
+        .menu-title { font-size: 18px; font-weight: 800; margin: 20px 20px 15px; letter-spacing: 0.5px; }
+
+        .item-row {
+            padding: 0 20px; margin-bottom: 30px;
+            display: flex; justify-content: space-between;
             position: relative;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
+        }
+        .item-row::after {
+            content: ''; position: absolute; bottom: -15px; left: 20px; right: 20px;
+            height: 1px; background: rgba(255,255,255,0.05);
         }
 
+        .item-details { flex: 1; padding-right: 15px; }
+        
+        .food-badge { display: inline-block; margin-bottom: 6px; }
+        .veg-icon { width: 16px; height: 16px; border: 1px solid var(--secondary); display: flex; align-items: center; justify-content: center; border-radius: 4px; }
+        .veg-icon div { width: 8px; height: 8px; background: var(--secondary); border-radius: 50%; }
+        .nonveg-icon { width: 16px; height: 16px; border: 1px solid var(--primary); display: flex; align-items: center; justify-content: center; border-radius: 4px; }
+        .nonveg-icon div { width: 0; height: 0; border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 8px solid var(--primary); }
+
+        .item-name { margin: 0; font-size: 16px; font-weight: 700; color: #fff; }
+        .item-price { margin: 4px 0; font-size: 15px; font-weight: 600; color: var(--text-main); }
+        .item-desc { font-size: 13px; color: var(--text-muted); line-height: 1.5; margin-top: 8px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+        .item-img-box {
+            width: 120px; height: 110px;
+            position: relative;
+            flex-shrink: 0;
+        }
         .food-img {
-            width: 130px;
-            height: 120px;
-            object-fit: cover;
-            border-radius: 12px;
-            background: #333;
+            width: 100%; height: 100%; object-fit: cover;
+            border-radius: 16px;
+            background: #222;
         }
 
-        /* The "ADD" Button Logic */
-        .add-btn-container {
-            position: absolute;
-            bottom: -10px; /* Halfway over image */
-            background: var(--btn-bg);
-            border: 1px solid #ccc;
+        /* --- ADD BUTTON LOGIC --- */
+        .add-btn-wrapper {
+            position: absolute; bottom: -12px; left: 50%;
+            transform: translateX(-50%);
+            width: 90px; height: 36px;
+            background: #fff;
             border-radius: 8px;
-            width: 100px;
-            height: 36px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.4);
             overflow: hidden;
+            display: flex; align-items: center; justify-content: center;
         }
-
-        .btn-add-text {
-            color: var(--brand-red);
-            font-weight: 800;
-            font-size: 14px;
-            width: 100%;
-            height: 100%;
-            background: white;
-            border: none;
-            cursor: pointer;
+        .add-btn {
+            background: none; border: none;
+            color: var(--secondary); font-weight: 800; font-size: 14px;
+            width: 100%; height: 100%; cursor: pointer;
             text-transform: uppercase;
         }
-
-        /* Counter (+ 1 -) Hidden by default */
-        .qty-counter {
-            display: none;
-            width: 100%;
-            height: 100%;
-            align-items: center;
-            justify-content: space-between;
-            background: white;
+        .qty-controls {
+            display: none; width: 100%; height: 100%;
+            align-items: center; justify-content: space-between;
+            background: #fff;
         }
+        .qty-btn { border: none; background: none; color: var(--secondary); font-size: 18px; font-weight: 900; width: 30px; cursor: pointer; }
 
-        .qty-btn {
-            width: 30px;
-            height: 100%;
-            border: none;
-            background: transparent;
-            color: var(--brand-red);
-            font-size: 18px;
-            font-weight: 900;
-            cursor: pointer;
-        }
-
-        .qty-val { color: black; font-weight: 700; font-size: 14px; }
-
-        /* --- FLOATING CART --- */
-        .cart-float {
-            position: fixed;
-            bottom: 15px;
-            left: 15px;
-            right: 15px;
-            background: var(--brand-red);
+        /* --- 🛒 FLOATING CART BAR --- */
+        .cart-overlay {
+            position: fixed; bottom: 20px; left: 20px; right: 20px;
+            background: var(--primary);
             color: white;
-            padding: 12px 20px;
+            padding: 16px 20px;
             border-radius: 12px;
-            display: none; /* Hidden initially */
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
-            z-index: 999;
-            animation: popUp 0.3s ease;
+            display: none; 
+            align-items: center; justify-content: space-between;
+            box-shadow: 0 10px 30px rgba(226, 55, 68, 0.4);
+            z-index: 500;
+            animation: slideUp 0.3s ease;
         }
-        @keyframes popUp { from { transform: translateY(100px); } to { transform: translateY(0); } }
+        @keyframes slideUp { from { transform: translateY(100px); } to { transform: translateY(0); } }
 
-        .cart-info span { display: block; font-size: 12px; opacity: 0.9; }
-        .cart-info strong { font-size: 16px; }
-        
-        .view-cart-btn {
-            font-weight: 700;
-            font-size: 14px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            text-decoration: none;
-            color: white;
+        .cart-left span { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; opacity: 0.8; }
+        .cart-left strong { font-size: 18px; }
+        .cart-btn {
+            color: white; text-decoration: none; font-weight: 700; font-size: 15px; display: flex; align-items: center; gap: 8px;
         }
+
+        /* Helpers */
+        .hidden { display: none !important; }
+        
+        /* Skeleton Animation Class */
+        .skeleton {
+            background: linear-gradient(90deg, #222 25%, #333 50%, #222 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+            color: transparent !important;
+            border-radius: 4px;
+        }
+        @keyframes loading { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
 
     </style>
 </head>
-<body>
+<body onload="initApp()">
 
-    <header>
-        <h1>Grill Inn Dharampeth</h1>
-        <p>Fast Food • Burgers • Beverages</p>
-        <div style="margin-top:10px;">
-            <span class="rating-badge"><i class="fas fa-star" style="font-size:10px;"></i> 4.2</span>
-            <span style="font-size:12px; color:#aaa; margin-left:5px;">500+ ratings</span>
+    <div id="splash-screen">
+        <div class="loader-pulse"></div>
+        <h3 style="margin-top:20px; letter-spacing:2px; font-weight:800;">GRILL INN</h3>
+    </div>
+
+    <header class="app-header">
+        <div class="location-box">
+            <h4><i class="fas fa-map-marker-alt"></i> Dharampeth <i class="fas fa-chevron-down" style="font-size:12px; color:#666;"></i></h4>
+            <p>Nagpur, Maharashtra</p>
         </div>
+        <div class="user-avatar"><i class="fas fa-user"></i></div>
     </header>
 
-    <div class="sticky-nav">
-        <div class="cat-scroll">
-            <div class="cat-pill active" onclick="scrollToSection('recommended')">Recommended</div>
-            <div class="cat-pill" onclick="scrollToSection('burgers')">Burgers</div>
-            <div class="cat-pill" onclick="scrollToSection('pizzas')">Pizzas</div>
-            <div class="cat-pill" onclick="scrollToSection('sandwiches')">Sandwiches</div>
+    <div class="search-container">
+        <div class="search-box">
+            <i class="fas fa-search" style="color:#888;"></i>
+            <input type="text" id="searchInput" placeholder="Search for 'Burger' or 'Pizza'..." onkeyup="filterMenu()">
         </div>
     </div>
 
-    <div id="main-menu">
-
-        <div class="menu-section" id="recommended">
-            <h2 class="section-title">Recommended for You 🌟</h2>
-
-            <div class="item-card" data-name="Fried Chicken Burger" data-price="159">
-                <div class="item-info">
-                    <div class="icon-type non-veg"><div></div></div>
-                    <h3 class="item-name">Fried Chicken Burger</h3>
-                    <div class="item-price">₹159</div>
-                    <p class="item-desc">Our bestseller! Crispy fried chicken patty topped with creamy mayo and fresh lettuce.</p>
-                </div>
-                <div class="item-media">
-                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=400" class="food-img">
-                    <div class="add-btn-container" id="btn-box-1">
-                        <button class="btn-add-text" onclick="updateItem('Fried Chicken Burger', 159, 1, '1')">ADD</button>
-                        <div class="qty-counter" id="qty-counter-1">
-                            <button class="qty-btn" onclick="updateItem('Fried Chicken Burger', 159, -1, '1')">−</button>
-                            <span class="qty-val" id="qty-val-1">1</span>
-                            <button class="qty-btn" onclick="updateItem('Fried Chicken Burger', 159, 1, '1')">+</button>
-                        </div>
-                    </div>
-                </div>
+    <div class="offers-scroll">
+        <div class="offer-card">
+            <div class="offer-text">
+                <h3>50% OFF</h3>
+                <p>On your first order</p>
+                <div style="font-size:10px; margin-top:10px; background:rgba(255,255,255,0.2); padding:4px 8px; display:inline-block; border-radius:4px;">USE CODE: TRYNEW</div>
             </div>
-
-            <div class="item-card" data-name="Veg Extravaganza Pizza" data-price="249">
-                <div class="item-info">
-                    <div class="icon-type veg"><div></div></div>
-                    <h3 class="item-name">Veg Extravaganza</h3>
-                    <div class="item-price">₹249</div>
-                    <p class="item-desc">Loaded with golden corn, black olives, capsicum, and red paprika with extra cheese.</p>
-                </div>
-                <div class="item-media">
-                    <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=400" class="food-img">
-                    <div class="add-btn-container" id="btn-box-2">
-                        <button class="btn-add-text" onclick="updateItem('Veg Extravaganza Pizza', 249, 1, '2')">ADD</button>
-                        <div class="qty-counter" id="qty-counter-2">
-                            <button class="qty-btn" onclick="updateItem('Veg Extravaganza Pizza', 249, -1, '2')">−</button>
-                            <span class="qty-val" id="qty-val-2">1</span>
-                            <button class="qty-btn" onclick="updateItem('Veg Extravaganza Pizza', 249, 1, '2')">+</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <img src="https://cdn-icons-png.flaticon.com/512/3075/3075977.png" style="width:80px; position:absolute; right:10px; bottom:-10px; transform:rotate(-15deg);">
         </div>
-
-        <div class="menu-section" id="burgers">
-            <h2 class="section-title">Burgers 🍔</h2>
-            
-            <div class="item-card" data-name="Veg Surprise Burger" data-price="129">
-                <div class="item-info">
-                    <div class="icon-type veg"><div></div></div>
-                    <h3 class="item-name">Veg Surprise Burger</h3>
-                    <div class="item-price">₹129</div>
-                    <p class="item-desc">A crunchy veg patty with a surprise cheesy center.</p>
-                </div>
-                <div class="item-media">
-                    <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?q=80&w=400" class="food-img">
-                    <div class="add-btn-container" id="btn-box-3">
-                        <button class="btn-add-text" onclick="updateItem('Veg Surprise Burger', 129, 1, '3')">ADD</button>
-                        <div class="qty-counter" id="qty-counter-3">
-                            <button class="qty-btn" onclick="updateItem('Veg Surprise Burger', 129, -1, '3')">−</button>
-                            <span class="qty-val" id="qty-val-3">1</span>
-                            <button class="qty-btn" onclick="updateItem('Veg Surprise Burger', 129, 1, '3')">+</button>
-                        </div>
-                    </div>
-                </div>
+        <div class="offer-card blue">
+            <div class="offer-text">
+                <h3>FREE COKE</h3>
+                <p>With Jumbo Burgers</p>
             </div>
+            <img src="https://cdn-icons-png.flaticon.com/512/2722/2722527.png" style="width:70px; position:absolute; right:20px; bottom:10px;">
         </div>
-
-        <div class="menu-section" id="pizzas">
-            <h2 class="section-title">Pizzas 🍕</h2>
-
-            <div class="item-card" data-name="Chicken Supreme Pizza" data-price="299">
-                <div class="item-info">
-                    <div class="icon-type non-veg"><div></div></div>
-                    <h3 class="item-name">Chicken Supreme</h3>
-                    <div class="item-price">₹299</div>
-                    <p class="item-desc">Spicy chicken chunks, onion, and mozzarella cheese on a thin crust.</p>
-                </div>
-                <div class="item-media">
-                    <img src="https://images.unsplash.com/photo-1628840042765-356cda07504e?q=80&w=400" class="food-img">
-                    <div class="add-btn-container" id="btn-box-4">
-                        <button class="btn-add-text" onclick="updateItem('Chicken Supreme Pizza', 299, 1, '4')">ADD</button>
-                        <div class="qty-counter" id="qty-counter-4">
-                            <button class="qty-btn" onclick="updateItem('Chicken Supreme Pizza', 299, -1, '4')">−</button>
-                            <span class="qty-val" id="qty-val-4">1</span>
-                            <button class="qty-btn" onclick="updateItem('Chicken Supreme Pizza', 299, 1, '4')">+</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="menu-section" id="sandwiches">
-            <h2 class="section-title">Sandwiches 🥪</h2>
-
-            <div class="item-card" data-name="Grilled Cheese Melt" data-price="129">
-                <div class="item-info">
-                    <div class="icon-type veg"><div></div></div>
-                    <h3 class="item-name">Grilled Cheese Melt</h3>
-                    <div class="item-price">₹129</div>
-                    <p class="item-desc">Classic jumbo bread sandwich grilled with 3 types of cheese.</p>
-                </div>
-                <div class="item-media">
-                    <img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?q=80&w=400" class="food-img">
-                    <div class="add-btn-container" id="btn-box-5">
-                        <button class="btn-add-text" onclick="updateItem('Grilled Cheese Melt', 129, 1, '5')">ADD</button>
-                        <div class="qty-counter" id="qty-counter-5">
-                            <button class="qty-btn" onclick="updateItem('Grilled Cheese Melt', 129, -1, '5')">−</button>
-                            <span class="qty-val" id="qty-val-5">1</span>
-                            <button class="qty-btn" onclick="updateItem('Grilled Cheese Melt', 129, 1, '5')">+</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
     </div>
 
-    <div class="cart-float" id="cartBar">
-        <div class="cart-info">
-            <span id="itemCount">0 ITEM</span>
+    <div class="filters-bar">
+        <div class="filter-chip active" onclick="filterCategory('all', this)">All</div>
+        <div class="filter-chip" onclick="filterCategory('Burgers', this)">Burgers</div>
+        <div class="filter-chip" onclick="filterCategory('Pizzas', this)">Pizzas</div>
+        <div class="veg-toggle">
+            VEG ONLY
+            <label class="switch">
+                <input type="checkbox" id="vegSwitch" onchange="toggleVeg()">
+                <span class="slider"></span>
+            </label>
+        </div>
+    </div>
+
+    <div id="menu-container">
+        </div>
+
+    <div class="cart-overlay" id="cartBar">
+        <div class="cart-left">
+            <span id="totalItems">0 ITEMS ADDED</span>
             <strong id="totalPrice">₹0</strong>
-            <span style="font-size:10px;">plus taxes</span>
         </div>
-        <a href="#" id="waLink" class="view-cart-btn">
-            Place Order <i class="fas fa-arrow-right"></i>
+        <a href="#" class="cart-btn" id="waLink">
+            View Cart <i class="fas fa-shopping-bag"></i>
         </a>
     </div>
 
     <script>
-        const myPhoneNumber = "917123576094"; 
-        let cart = {}; 
+        // --- DATA ---
+        const menuItems = [
+            { id: 1, name: "Fried Chicken Burger", category: "Burgers", price: 159, type: "non-veg", desc: "Crispy fried chicken patty topped with creamy mayo and fresh lettuce.", img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400" },
+            { id: 2, name: "Veg Extravaganza Pizza", category: "Pizzas", price: 249, type: "veg", desc: "Golden corn, black olives, capsicum & red paprika.", img: "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=400" },
+            { id: 3, name: "Veg Surprise Burger", category: "Burgers", price: 129, type: "veg", desc: "Crunchy veg patty with a surprise cheesy center.", img: "https://images.unsplash.com/photo-1550547660-d9450f859349?w=400" },
+            { id: 4, name: "Chicken Supreme Pizza", category: "Pizzas", price: 299, type: "non-veg", desc: "Spicy chicken chunks, onion, and mozzarella cheese.", img: "https://images.unsplash.com/photo-1628840042765-356cda07504e?w=400" },
+            { id: 5, name: "Grilled Cheese Melt", category: "Sandwiches", price: 149, type: "veg", desc: "Classic jumbo bread sandwich grilled with 3 types of cheese.", img: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=400" },
+            // UPDATED IMAGE LINK BELOW
+            { id: 6, name: "Peri Peri Fries", category: "Sides", price: 99, type: "veg", desc: "Crispy fries tossed in spicy Peri Peri masala.", img: "https://images.pexels.com/photos/1583884/pexels-photo-1583884.jpeg?auto=compress&cs=tinysrgb&w=400" } 
+        ];
 
-        function updateItem(name, price, change, idSuffix) {
+        let cart = {};
+        // UPDATED PHONE NUMBER HERE
+        const myPhone = "919529123856"; 
+
+        // --- INIT ---
+        function initApp() {
+            setTimeout(() => {
+                document.getElementById('splash-screen').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('splash-screen').style.display = 'none';
+                }, 500);
+            }, 1500);
             
-            // Cart Initialization
-            if (!cart[name]) {
-                cart[name] = { price: price, qty: 0 };
-            }
-
-            // Logic
-            cart[name].qty += change;
-
-            // DOM Elements
-            let btnBox = document.getElementById(`btn-box-${idSuffix}`);
-            let addBtn = btnBox.querySelector('.btn-add-text');
-            let counter = btnBox.querySelector('.qty-counter');
-            let counterVal = document.getElementById(`qty-val-${idSuffix}`);
-
-            // UI Toggle (Swiggy Style)
-            if (cart[name].qty > 0) {
-                addBtn.style.display = 'none';
-                counter.style.display = 'flex';
-                counterVal.innerText = cart[name].qty;
-            } else {
-                delete cart[name];
-                addBtn.style.display = 'block';
-                counter.style.display = 'none';
-            }
-
-            // Haptic Feedback
-            if (navigator.vibrate) navigator.vibrate(30);
-
-            // Update Cart Bar
-            updateCart();
+            renderMenu(menuItems);
         }
 
-        function updateCart() {
-            let total = 0;
+        // --- RENDER ENGINE ---
+        function renderMenu(items) {
+            const container = document.getElementById('menu-container');
+            container.innerHTML = "";
+
+            if(items.length === 0) {
+                container.innerHTML = `<div style="text-align:center; padding:50px; color:#666;">No items found 😕</div>`;
+                return;
+            }
+
+            // Group by Category
+            const grouped = items.reduce((acc, item) => {
+                acc[item.category] = acc[item.category] || [];
+                acc[item.category].push(item);
+                return acc;
+            }, {});
+
+            for (const [category, products] of Object.entries(grouped)) {
+                let sectionHTML = `<h3 class="menu-title">${category} (${products.length})</h3>`;
+                
+                products.forEach(item => {
+                    const qty = cart[item.id] ? cart[item.id].qty : 0;
+                    const btnDisplay = qty > 0 ? 'none' : 'block';
+                    const ctrDisplay = qty > 0 ? 'flex' : 'none';
+
+                    sectionHTML += `
+                    <div class="item-row">
+                        <div class="item-details">
+                            <div class="food-badge ${item.type === 'veg' ? 'veg-icon' : 'nonveg-icon'}"><div></div></div>
+                            <h4 class="item-name">${item.name}</h4>
+                            <div class="item-price">₹${item.price}</div>
+                            <p class="item-desc">${item.desc}</p>
+                            <i style="font-size:12px; color:#FFA500; margin-top:5px;" class="fas fa-star"></i> <span style="font-size:11px; color:#888;">4.2 (100+)</span>
+                        </div>
+                        <div class="item-img-box">
+                            <img src="${item.img}" class="food-img" loading="lazy">
+                            <div class="add-btn-wrapper" id="btn-box-${item.id}">
+                                <button class="add-btn" style="display:${btnDisplay}" onclick="updateCart(${item.id}, 1)">ADD</button>
+                                <div class="qty-controls" style="display:${ctrDisplay}">
+                                    <button class="qty-btn" onclick="updateCart(${item.id}, -1)">−</button>
+                                    <span style="color:black; font-weight:700;">${qty}</span>
+                                    <button class="qty-btn" onclick="updateCart(${item.id}, 1)">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>`;
+                });
+                container.innerHTML += sectionHTML;
+            }
+        }
+
+        // --- LOGIC ---
+        function updateCart(id, change) {
+            const item = menuItems.find(i => i.id === id);
+            
+            if(!cart[id]) cart[id] = { ...item, qty: 0 };
+            cart[id].qty += change;
+            
+            if(cart[id].qty <= 0) delete cart[id];
+
+            // Re-render specific button (Optimized)
+            // Ideally we re-render just the component, but for simplicity in single file:
+            renderMenu(getCurrentFilteredItems()); 
+            updateCartUI();
+            
+            if(navigator.vibrate) navigator.vibrate(40);
+        }
+
+        function updateCartUI() {
+            let total = 0; 
             let count = 0;
-            
-            // Calculate Totals
-            for(let i in cart) {
-                total += cart[i].price * cart[i].qty;
-                count += cart[i].qty;
+            for(let id in cart) {
+                total += cart[id].price * cart[id].qty;
+                count += cart[id].qty;
             }
 
-            let cartBar = document.getElementById('cartBar');
-            
-            if (count > 0) {
-                cartBar.style.display = 'flex';
+            const bar = document.getElementById('cartBar');
+            if(count > 0) {
+                bar.style.display = 'flex';
+                document.getElementById('totalItems').innerText = `${count} ITEM${count>1?'S':''} ADDED`;
                 document.getElementById('totalPrice').innerText = `₹${total}`;
-                document.getElementById('itemCount').innerText = `${count} ITEM${count > 1 ? 'S' : ''}`;
                 
-                // Generate WhatsApp Link
-                let msg = "*🛎️ New Order (Grill Inn Dharampeth)*\n----------------\n";
-                for(let i in cart) {
-                    msg += `▪️ ${cart[i].qty} x ${i} = ₹${cart[i].price * cart[i].qty}\n`;
+                // WhatsApp Logic
+                let msg = `*🛒 New Order - Grill Inn*\n\n`;
+                for(let id in cart) {
+                    msg += `▪️ ${cart[id].qty} x ${cart[id].name} = ₹${cart[id].price * cart[id].qty}\n`;
                 }
-                msg += `----------------\n*💰 Grand Total: ₹${total}*\n----------------\n Please confirm order.`;
-                
-                document.getElementById('waLink').href = `https://wa.me/${myPhoneNumber}?text=${encodeURIComponent(msg)}`;
+                msg += `\n*🧾 Total: ₹${total}*\n📍 Address: [Customer Address]`;
+                document.getElementById('waLink').href = `https://wa.me/${myPhone}?text=${encodeURIComponent(msg)}`;
             } else {
-                cartBar.style.display = 'none';
+                bar.style.display = 'none';
             }
         }
 
-        // Scroll Logic for Pills
-        function scrollToSection(id) {
-            // Pill Active State
-            document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
-            event.target.classList.add('active');
+        // --- FILTERS & SEARCH ---
+        let currentCategory = 'all';
+        let vegOnly = false;
 
-            const yOffset = -120; // Adjust for sticky header
-            const element = document.getElementById(id);
-            const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset;
+        function getCurrentFilteredItems() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            return menuItems.filter(item => {
+                const matchCat = currentCategory === 'all' || item.category === currentCategory;
+                const matchVeg = !vegOnly || item.type === 'veg';
+                const matchSearch = item.name.toLowerCase().includes(query) || item.desc.toLowerCase().includes(query);
+                return matchCat && matchVeg && matchSearch;
+            });
+        }
 
-            window.scrollTo({top: y, behavior: 'smooth'});
+        function filterCategory(cat, el) {
+            document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+            el.classList.add('active');
+            currentCategory = cat;
+            renderMenu(getCurrentFilteredItems());
+        }
+
+        function toggleVeg() {
+            vegOnly = document.getElementById('vegSwitch').checked;
+            renderMenu(getCurrentFilteredItems());
+        }
+
+        function filterMenu() {
+            renderMenu(getCurrentFilteredItems());
         }
     </script>
-
 </body>
 </html>
